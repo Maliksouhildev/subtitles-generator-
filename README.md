@@ -1,164 +1,149 @@
-# 🎙️ DZ Subtitles AI — مولّد الترجمة الجزائرية المتحركة
-
 <div align="center">
 
-[![Language](https://img.shields.io/badge/Dialect-Algerian%20Darija%20(الدارجة%20الجزائرية)-brightgreen?style=for-the-badge)](https://github.com/Maliksouhildev/subtitles-generator-)
-[![AI Engine](https://img.shields.io/badge/AI%20Speech-Google%20Gemini%20Flash-blue?style=for-the-badge&logo=google)](https://ai.google.dev)
-[![Backend](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com)
-[![Rendering](https://img.shields.io/badge/Rendering-FFmpeg%20%2B%20libass-red?style=for-the-badge&logo=ffmpeg)](https://ffmpeg.org)
-[![Docker](https://img.shields.io/badge/Deployment-Docker%20Compose-2496ed?style=for-the-badge&logo=docker)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE)
+# 🎙️ DZ Subtitles Studio
 
-**High-performance automated word-by-word animated subtitle generator purpose-built for Algerian Darija with bidirectional RTL/LTR text shaping, Gemini multimodal speech-to-text, and Chroma Key Green Screen export.**
+**Generate animated, word-by-word subtitles built specifically for Algerian Darija — with clean Arabic + French mixed-script (RTL/LTR) rendering.**
 
-[Overview](#-overview) • [Architecture](#-system-architecture) • [Features](#-features) • [Quick Start](#-quick-start) • [Video Editors Guide](#-video-editors-guide-chroma-key--alpha) • [CLI & API](#%EF%B8%8F-cli--api-usage)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-libass-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org)
+[![Gemini](https://img.shields.io/badge/Gemini-Speech%20AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev)
+[![Remotion](https://img.shields.io/badge/Remotion-React%20Video-0B84F3?style=for-the-badge&logo=react&logoColor=white)](https://remotion.dev)
+[![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](https://n8n.io)
+
+[Overview](#-what-is-this) • [Preview](#-preview) • [Project Structure](#-project-structure) • [Install](#-step-by-step-installation) • [Status & Roadmap](#-status--roadmap)
 
 </div>
 
 ---
 
-## 🌟 Overview
+## 📖 What Is This?
 
-Spoken Algerian Arabic (**الدارجة الجزائرية**) is a rich dialect featuring code-switching between Arabic, French, and Amazigh. Standard speech-to-text engines often hallucinate, drop phonetic clitics, or crash when rendering bidirectional text (Arabic RTL mixed with French LTR words).
+Standard subtitle tools struggle with **Algerian Darija (الدارجة الجزائرية)** because people naturally mix Arabic, French, and slang in the same sentence. That usually breaks word timing or flips French words into the wrong order.
 
-**DZ Subtitles AI** solves these challenges end-to-end:
-- Accurately transcribes spoken Darija slang and loanwords using fine-tuned Gemini prompts with offline `faster-whisper` fallback.
-- Resolves complex bidirectional Arabic-Latin token boundaries (`split_fused_script_tokens`) to ensure seamless visual reading flow.
-- Generates viral, animated word-by-word subtitles (Karaoke pop, highlight badge, progressive reveal) on transparent, green screen, or direct video burn-in.
+**DZ Subtitles Studio** handles the whole pipeline:
+1. **Transcribes** speech using Google Gemini (with an offline `faster-whisper` fallback).
+2. **Fixes mixed Arabic/French text direction (BiDi)** so words appear in the exact spoken order.
+3. **Animates subtitles word-by-word** (karaoke pop, color highlight, rounded boxes, classic outlines) using bundled Arabic fonts like *Cairo*, *Almarai*, *Amiri*, and *Alexandria*.
+4. **Exports** for video editors: direct MP4 burn-in, green screen (`#00FF00`), black screen (Screen blend), transparent alpha, or After Effects scripts.
 
 ---
 
-## 🖥️ Live Studio Interface & Phone Simulation
+## 🖥️ Preview
 
 <div align="center">
 
 ![DZ Subtitles AI Studio](docs/images/dz_subtitles_studio.jpg)
 
-*DZ Subtitles AI Studio: Real-time Safe-Zone Phone Simulation (TikTok, Reels, Shorts), Algerian Darija dialect model, Hormozi viral pop animations, custom font rendering, and multi-format exports.*
+*Web studio with safe-zone phone preview (TikTok / Reels / Shorts), font styling, and export options.*
+
+![Arabic Karaoke Highlight](docs/images/arabic_karaoke_highlight.png)
+
+*Example word-by-word karaoke highlight with clean Arabic shaping.*
 
 </div>
 
 ---
 
-## ⚡ The Transcription & Rendering Pipeline
+## 📂 Project Structure
 
-| Step | Component | Description |
-|:-----|:----------|:------------|
-| **1. Audio / Video Ingestion** | Drag & Drop Web Uploader | Supports MP3, WAV, AAC, MP4, MOV, MKV, and WebM with instant waveform generation. |
-| **2. Darija AI Speech-to-Text** | Google Gemini 2.5 Flash | Pre-tuned dialect prompts accurately capturing Algerian Darija slang, French loanwords, and conversational Arabic. |
-| **3. Word-Level Synchronization** | High-Precision Tokenizer | Aligns start and end timestamps down to the millisecond for snappy, viral karaoke pacing. |
-| **4. Mixed-Script BiDi Reshaper** | `split_fused_script_tokens` & FriBidi | Solves RTL/LTR word flipping bugs so French terms embedded within Arabic sentences render in exact spoken order. |
-| **5. Multi-Style Animation** | libass `.ass` Builder | Hormozi Viral Pop, TikTok Gold, Cyber Cyan, Hot Coral, Box Highlights, and Classic White text outlines. |
-| **6. Video Editor Export** | FFmpeg Hardware Acceleration | Export as transparent ProRes 4444 / WebM Alpha video, Chroma Key Green Screen (`#00FF00`), or direct MP4 burn-in. |
-
----
-
-## ✨ Features
-
-- 🇩🇿 **Tuned for Algerian Darija**: Recognizes slang, regional accents (Algiers, Oran, Constantine, Annaba), and conversational loanwords.
-- 🔀 **Advanced BiDi Mixed-Script Shaping**: Corrects the classic bug where French words within an Arabic sentence flip to the wrong position.
-- 🎨 **Dynamic Animation Presets**:
-  - **Karaoke Pop & Scale**: Active word pops forward with neon glow as spoken.
-  - **Color Highlight**: Subtle color transition highlighting rhythm and stress.
-  - **Bounding Badge**: Modern social-media style rounded box behind active phrases.
-  - **Smooth Fade**: Elegant broadcast title bar.
-- 🔤 **Bundled Arabic Typography**: Pre-packaged with open-source fonts: *Cairo*, *Tajawal*, *Almarai*, and *Amiri*.
-- 🖥️ **Dark Glassmorphic Web UI**: Full interactive editor allowing manual word correction, timestamp nudging, and live canvas preview.
-- 📐 **Multiple Aspect Ratios**: 9:16 (Shorts/TikTok/Reels), 16:9 (YouTube/Landscape), 1:1 (Square).
+```text
+subtitles-generator-/
+├── core/                  # Transcription, Arabic/BiDi shaping, SRT/ASS builders, FFmpeg engine, AE script builder
+├── fonts/                 # Bundled Arabic & display fonts (.ttf)
+├── remotion/              # Optional React/Remotion subtitle composition
+├── web/static/            # Browser UI files served by FastAPI
+├── workflows/             # n8n automation workflows (Gemini & Whisper variants)
+├── tests/                 # Pytest unit tests for API, SRT/ASS, transcriber, and video engine
+├── docs/images/           # Preview screenshots
+├── server.py              # FastAPI web server (port 8000)
+├── cli.py                 # Command-line subtitle generator
+├── run.py                 # Unified launcher helper
+├── Dockerfile             # Container build definition
+├── docker-compose.yml     # One-command Docker setup
+├── start.bat / start.sh   # Quick launch scripts (Windows / Linux & macOS)
+└── .env.example           # Environment variables template
+```
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Step-by-Step Installation
 
-### 1. Prerequisites
-- **Python**: 3.10+
-- **FFmpeg**: Must be installed with `libass` support (`ffmpeg -version`)
+> **Compatibility:** Windows, macOS, and Linux. You need **Python 3.10+** and **FFmpeg** (with `libass`), or just **Docker Desktop**.
 
-### 2. Standard Installation
+### Option 1: Docker (Easiest)
 
 ```bash
-# Clone the repository
 git clone https://github.com/Maliksouhildev/subtitles-generator-.git
 cd subtitles-generator-
-
-# Install Python requirements
-pip install -r requirements.txt
-```
-
-### 3. Environment Setup
-
-```bash
-cp .env.example .env
-```
-Add your free Gemini API key:
-```ini
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-### 4. Launch the Web Interface
-
-```bash
-# On Windows:
-.\start.bat
-
-# On Linux / macOS:
-chmod +x start.sh
-./start.sh
-```
-
-Or start the server directly:
-```bash
-python server.py
-```
-Open **[http://localhost:8000](http://localhost:8000)** in your browser.
-
----
-
-## 🎬 Video Editors Guide (Chroma Key & Alpha)
-
-### Adobe Premiere Pro / DaVinci Resolve / CapCut:
-1. **Green Screen Export (`#00FF00`)**:
-   - Import the rendered subtitle video above your main footage track.
-   - Apply the **Ultra Key** effect (Premiere) or **3D Keyer** (DaVinci).
-   - Use the color picker on the green background.
-2. **Black Screen Export (Blend Mode)**:
-   - Place subtitle clip above footage.
-   - Change clip blend mode to **Screen** (`Écran`). The black background disappears instantly with zero keying artifacts.
-3. **Transparent Alpha Video**:
-   - Choose **ProRes 4444** or **WebM** in the web export menu for native transparent overlays with zero keying required.
-
----
-
-## ⚙️ CLI & API Usage
-
-### Command Line Interface (CLI)
-Generate subtitles directly from terminal:
-
-```bash
-python cli.py --input speech.mp3 --style karaoke --bg green --output subtitles_green.mp4
-```
-
-### REST API Integration
-FastAPI exposes endpoints for automated external pipelines (e.g. n8n or serverless workers):
-- `POST /api/transcribe`: Ingests audio/video and returns aligned word tokens.
-- `POST /api/render`: Builds `.ass` file and renders styled video via FFmpeg.
-- `GET /api/health`: Health status and GPU/CPU resource monitor.
-
----
-
-## 🐳 Docker Deployment
-
-Run the complete pipeline in an isolated container:
-
-```bash
+cp .env.example .env       # add your GEMINI_API_KEY
 docker-compose up -d --build
 ```
-Access the application at `http://localhost:8000`.
+Open **[http://localhost:8000](http://localhost:8000)**.
+
+### Option 2: Local Python Setup
+
+1. **Clone & install dependencies**
+   ```bash
+   git clone https://github.com/Maliksouhildev/subtitles-generator-.git
+   cd subtitles-generator-
+   pip install -r requirements.txt
+   ```
+2. **Verify FFmpeg is installed**
+   ```bash
+   ffmpeg -version
+   ```
+3. **Configure environment**
+   ```bash
+   cp .env.example .env
+   ```
+   Add your free key from Google AI Studio:
+   ```ini
+   GEMINI_API_KEY=your_gemini_api_key_here
+   PORT=8000
+   ```
+4. **Start the app**
+   - **Windows:** run `start.bat`
+   - **macOS / Linux:** run `chmod +x start.sh && ./start.sh`
+   - **Or directly:** `python server.py`
+5. Open **[http://localhost:8000](http://localhost:8000)** in your browser.
+
+### Quick CLI & Tests
+```bash
+# Run from terminal
+python cli.py --input speech.mp3 --style karaoke --bg green --output subtitles_green.mp4
+
+# Run tests
+pytest
+```
+
+### Using Exports in Premiere Pro / DaVinci / CapCut
+- **Green screen (`#00FF00`):** Place above your footage and apply *Ultra Key* (Premiere) or *3D Keyer* (DaVinci).
+- **Black background:** Place above your footage and set blend mode to **Screen**.
+- **Transparent alpha:** Use ProRes 4444 or WebM Alpha directly on the timeline.
 
 ---
 
-## 🤝 Contributing & License
+## 📊 Status & Roadmap
 
-Contributions, bug fixes, and feature requests are welcome.
+```text
+Progress: [█████████░] ~90% — Working studio, CLI, Docker & tests ready
+```
 
-Distributed under the **MIT License**. Created & maintained by [Maliksouhildev](https://github.com/Maliksouhildev).
+- [x] Darija transcription (Gemini API + `faster-whisper` fallback)
+- [x] Mixed Arabic/French BiDi text shaping
+- [x] FastAPI web UI, CLI, and bundled Arabic fonts
+- [x] Docker & `docker-compose.yml` support
+- [x] Unit tests under `tests/` and n8n workflow exports
+- [ ] Add GitHub Actions CI to run `pytest` on PRs
+- [ ] Add a `LICENSE` file
+- [ ] Document the Remotion renderer (`remotion/`) in more detail
+
+---
+
+## 🤝 Contributing
+
+Found a Darija transcription bug, Arabic shaping edge case, or want to add a new animation preset? Open an issue or send a PR — please run `pytest` before submitting.
+
+Maintained by [Maliksouhildev](https://github.com/Maliksouhildev).
